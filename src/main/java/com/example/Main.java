@@ -38,7 +38,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         configureFluxtion();
-        System.out.println("=== DSL Tutorial Part 9: Jackson JSON ingest ===");
+        System.out.println("=== Playground git sample: Jackson JSON ingest ===");
         System.out.println();
 
         ObjectMapper mapper = new ObjectMapper();
