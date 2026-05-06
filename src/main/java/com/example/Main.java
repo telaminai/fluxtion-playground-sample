@@ -12,29 +12,11 @@ package com.example;
 // linked under CheerpJ Java 8 mode. Use explicit lambdas instead:
 //   flow.addSink("out", s -> System.out.println(s));
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
 public class Main {
-
-    // Jackson POJO. @JsonProperty makes the field discoverable through the
-    // public-fields binding strategy without needing a setter; if you prefer
-    // the bean-style setter pattern that's fine too.
-    public static class Trade {
-
-        @JsonProperty
-        public String symbol;
-
-        @JsonProperty
-        public int qty;
-
-        @Override
-        public String toString() {
-            return "Trade[symbol=" + symbol + ", qty=" + qty + "]";
-        }
-    }
 
     public static void main(String[] args) throws Exception {
         configureFluxtion();
