@@ -13,15 +13,29 @@
     <description>Fluxtion project exported from the Fluxtion Web playground.</description>
 
     <properties>
+        <guava.version>33.7.2-jre</guava.version>
         <excluded.test.groups>interpreted</excluded.test.groups>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <fluxtion.bom.version>1.1.0</fluxtion.bom.version>
         <fluxtion.maven-plugin.version>1.3.5</fluxtion.maven-plugin.version>
-        <jackson.version>2.17.2</jackson.version>
+        <jackson.version>2.18.11</jackson.version>
     </properties>
 
-    <dependencyManagement><dependencies><dependency>
+    <dependencyManagement><dependencies>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+<dependency>
         <groupId>com.telamin.fluxtion</groupId><artifactId>fluxtion-bom</artifactId>
         <version>${fluxtion.bom.version}</version><type>pom</type><scope>import</scope>
     </dependency></dependencies></dependencyManagement>
