@@ -59,16 +59,29 @@ copy link).
 
 ## Build and run locally
 
+**The default build is signed-out and makes no compiler/model-service calls.** It
+compiles the sample and checks documentation markers. It excludes the interpreted
+output test, so browsing and building do not spend model-service allowance.
+
+```bash
+mvn clean package
+mvn package
+```
+
+Opt in to the output test with `-Pcheck-interpreted`: **one model-building call per
+test run**. Launching Main separately makes another model-building call. Sign in
+only when you intend to run one of these service-dependent checks:
+
 ```bash
 mvn fluxtion:login
-mvn package
+mvn -Pcheck-interpreted test
 mvn exec:java -Dexec.mainClass=com.example.Main
 ```
 
 **Requires JDK 21.** The POM is the single source of version pins: BOM 1.1.0
 selects runtime/API 1.2.0 and compiler 1.1.0; the compiler Maven plugin is 1.3.5.
-The output check runs the same interpreted flow, so `mvn test` also needs compiler
-sign-in. No audit file or connector is used by this sample.
+The opt-in output check runs the same interpreted flow; default `mvn test` does not
+need compiler sign-in. No audit file or connector is used by this sample.
 
 ## Layout
 

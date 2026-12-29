@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-main
 public class Main {
 
     public static void main(String[] args) throws Exception {
@@ -49,3 +50,4 @@ public class Main {
         flow.tearDown();
     }
 }
+// docs:end example-main

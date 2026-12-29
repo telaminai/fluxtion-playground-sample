@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class MainTest {
     @Test void jsonIngestFiltersOnlyZeroQuantity() throws Exception {
         var bytes = new java.io.ByteArrayOutputStream(); var original = System.out;
