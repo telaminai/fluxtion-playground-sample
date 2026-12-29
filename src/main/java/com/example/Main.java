@@ -19,7 +19,6 @@ import com.telamin.fluxtion.runtime.DataFlow;
 public class Main {
 
     public static void main(String[] args) throws Exception {
-        configureFluxtion();
         System.out.println("=== Playground git sample: Jackson JSON ingest ===");
         System.out.println();
 
@@ -36,10 +35,10 @@ public class Main {
         // these would arrive over HTTP / Kafka / a queue; the same flow code
         // doesn't change.
         String[] payloads = {
-            "{\"symbol\":\"AAPL\",\"qty\":-5}",
-            "{\"symbol\":\"MSFT\",\"qty\":10}",
-            "{\"symbol\":\"GOOG\",\"qty\":0}",
-            "{\"symbol\":\"NVDA\",\"qty\":7}",
+            "{\"symbol\":\"DEMO_A\",\"qty\":-5}",
+            "{\"symbol\":\"DEMO_B\",\"qty\":10}",
+            "{\"symbol\":\"DEMO_C\",\"qty\":0}",
+            "{\"symbol\":\"DEMO_D\",\"qty\":7}",
         };
 
         for (String json : payloads) {
@@ -47,16 +46,6 @@ public class Main {
             Trade t = mapper.readValue(json, Trade.class);
             flow.onEvent(t);
         }
-    }
-
-    private static void configureFluxtion() {
-        // Endpoint config — production replaces with Vite-injected env vars.
-        System.setProperty("fluxtion.remote.host", "localhost");
-        System.setProperty("fluxtion.remote.port", "8080");
-        System.setProperty("fluxtion.remote.sourcePath", "/generate-source");
-        System.setProperty("fluxtion.sourceGeneratorId", "remote-http");
-        System.setProperty("fluxtion.modelGeneratorId", "remote-http");
-        System.setProperty("fluxtion.serialization.format", "java");
-        System.setProperty("fluxtion.suppressApiKeyWarning", "true");
+        flow.tearDown();
     }
 }

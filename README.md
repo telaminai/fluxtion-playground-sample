@@ -9,25 +9,27 @@ playground without losing context.
 
 ## What it does
 
-`Main.java` declares a Jackson-annotated `Trade` POJO, ingests four
+`Trade.java` declares a Jackson-annotated POJO; `Main.java`, ingests four
 JSON-encoded payloads, and pushes each parsed `Trade` through a Fluxtion
 DSL flow that filters out zero-quantity events and prints the rest:
 
 ```
-ingest: {"symbol":"AAPL","qty":-5}
-executed: AAPL qty=-5
-ingest: {"symbol":"MSFT","qty":10}
-executed: MSFT qty=10
-ingest: {"symbol":"GOOG","qty":0}
-ingest: {"symbol":"NVDA","qty":7}
-executed: NVDA qty=7
+ingest: {"symbol":"DEMO_A","qty":-5}
+executed: DEMO_A qty=-5
+ingest: {"symbol":"DEMO_B","qty":10}
+executed: DEMO_B qty=10
+ingest: {"symbol":"DEMO_C","qty":0}
+ingest: {"symbol":"DEMO_D","qty":7}
+executed: DEMO_D qty=7
 ```
 
 Two pieces working together: **Jackson** to deserialise inbound payloads
 at the edge, and a **`DataFlowBuilder`** in-process flow for the
 filter / map / sink pipeline. Both are declared in `pom.xml` —
-`fluxtion-builder` builds the dispatch graph at JVM start, no AOT
-SourceGenerator round-trip required for this shape.
+`DataFlowBuilder.build()` creates an interpreted processor at JVM start. It still
+needs the compiler's model-building service and a compiler sign-in. This sample
+does not generate reusable Java; AOT generation/reuse is a different workflow.
+No endpoint, token or bypass is hard-coded in the application.
 
 ## Round-trip with the playground
 
@@ -58,12 +60,15 @@ copy link).
 ## Build and run locally
 
 ```bash
+mvn fluxtion:login
 mvn package
 mvn exec:java -Dexec.mainClass=com.example.Main
 ```
 
-**Requires JDK 17+** — the Fluxtion runtime ships with agrona 2.x, which
-requires Java 17. No `--add-opens` flags needed.
+**Requires JDK 21.** The POM is the single source of version pins: BOM 1.1.0
+selects runtime/API 1.2.0 and compiler 1.1.0; the compiler Maven plugin is 1.3.5.
+The output check runs the same interpreted flow, so `mvn test` also needs compiler
+sign-in. No audit file or connector is used by this sample.
 
 ## Layout
 
@@ -71,7 +76,9 @@ requires Java 17. No `--add-opens` flags needed.
 .
 ├── pom.xml                                   ← Maven build + dep declarations
 ├── README.md                                 ← this file
-└── src/main/java/com/example/Main.java       ← the fiddle's source, package-rooted
+├── src/main/java/com/example/Main.java       ← JSON driver and flow
+├── src/main/java/com/example/Trade.java      ← Jackson event POJO
+└── src/test/java/com/example/MainTest.java   ← exact output check
 ```
 
 The playground stores files at flat paths (`Main.java`); export adds the
@@ -83,7 +90,7 @@ freely in the playground and on disk; the layout shim is invisible.
 
 Fluxtion turns event-handler classes into a deterministic, AOT-generated
 event processor. The DSL form (used here) builds the dispatch graph
-in-process at JVM start; the imperative form
+through the compiler model service at JVM start; the imperative form
 (`Fluxtion.compile(c -> c.addNode(...))`) generates a strongly-typed
 Processor source via the SourceGenerator SPI. See
 [Tutorial Part 1](https://telaminai.github.io/fluxtion/getting-started/tutorial-part-1/)
