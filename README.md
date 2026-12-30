@@ -78,8 +78,7 @@ mvn -Pcheck-interpreted test
 mvn exec:java -Dexec.mainClass=com.example.Main
 ```
 
-**Requires JDK 21.** The POM is the single source of version pins: BOM 1.1.0
-selects runtime/API 1.2.0 and compiler 1.1.0; the compiler Maven plugin is 1.3.5.
+**Requires JDK 21.** The root POM sets all versions.
 The opt-in output check runs the same interpreted flow; default `mvn test` does not
 need compiler sign-in. No audit file or connector is used by this sample.
 
